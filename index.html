@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Budhil Sai Kosireddi — AI/ML Engineer & Data Scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080c14;
+    --bg2: #0d1420;
+    --bg3: #111a2c;
+    --accent: #00d4ff;
+    --accent2: #7b5ea7;
+    --accent3: #00ffb3;
+    --text: #e8edf5;
+    --muted: #7a8fa8;
+    --border: rgba(0,212,255,0.15);
+    --card: rgba(13,20,32,0.8);
+    --glow: 0 0 40px rgba(0,212,255,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(0,212,255,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* GRID BG */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,12,20,0.7);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--text); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .orb1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%); top: -100px; right: -100px; animation: pulse 6s ease-in-out infinite; }
+  .orb2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(123,94,167,0.1) 0%, transparent 70%); bottom: 0; left: 10%; animation: pulse 8s ease-in-out infinite reverse; }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.1); opacity: 1; } }
+
+  .hero-content { max-width: 800px; }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 30px;
+    background: rgba(0,212,255,0.05);
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--accent3); border-radius: 50%; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .hero-name .line1 { display: block; color: var(--text); }
+  .hero-name .line2 { display: block; color: var(--accent); }
+
+  .hero-title {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .hero-bio {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 44px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background: var(--accent3); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,255,0.3); }
+  .btn-secondary {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px; left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .scroll-line { width: 40px; height: 1px; background: var(--muted); }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  /* SECTION BASE */
+  .section-inner { max-width: 1100px; margin: 0 auto; padding: 100px 60px; }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before { content: '//'; color: var(--accent2); }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    margin-bottom: 60px;
+  }
+  .section-divider { width: 60px; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); margin-bottom: 60px; }
+
+  /* ABOUT */
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-text p {
+    font-size: 0.88rem;
+    line-height: 2;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .about-text p strong { color: var(--text); }
+  .about-highlight {
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+    margin: 30px 0;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .edu-cards { display: flex; flex-direction: column; gap: 20px; }
+  .edu-card {
+    border: 1px solid var(--border);
+    padding: 24px;
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .edu-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+  .edu-card:hover::before { transform: scaleX(1); }
+  .edu-card:hover { border-color: var(--accent); transform: translateX(6px); }
+  .edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--text); margin-bottom: 6px; }
+  .edu-school { font-size: 0.78rem; color: var(--accent); margin-bottom: 4px; }
+  .edu-meta { font-size: 0.7rem; color: var(--muted); display: flex; gap: 16px; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--bg); }
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, var(--accent), var(--accent2), transparent); }
+  .timeline-item { position: relative; margin-bottom: 50px; }
+  .timeline-dot { position: absolute; left: -46px; top: 6px; width: 12px; height: 12px; border: 2px solid var(--accent); background: var(--bg); border-radius: 50%; transition: background 0.3s; }
+  .timeline-item:hover .timeline-dot { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .timeline-period { font-size: 0.65rem; letter-spacing: 0.15em; color: var(--accent2); text-transform: uppercase; margin-bottom: 8px; }
+  .timeline-role { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--text); margin-bottom: 4px; }
+  .timeline-company { font-size: 0.8rem; color: var(--accent); margin-bottom: 16px; }
+  .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .timeline-bullets li { font-size: 0.8rem; line-height: 1.7; color: var(--muted); padding-left: 16px; position: relative; }
+  .timeline-bullets li::before { content: '›'; position: absolute; left: 0; color: var(--accent3); }
+
+  /* SKILLS */
+  #skills { background: var(--bg2); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .skill-group {
+    border: 1px solid var(--border);
+    padding: 28px;
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .skill-group:hover { border-color: var(--accent); box-shadow: var(--glow); }
+  .skill-group-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .skill-group-title span { width: 20px; height: 1px; background: var(--accent); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    padding: 5px 12px;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--muted);
+    transition: all 0.2s;
+    background: rgba(0,212,255,0.03);
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,212,255,0.08); }
+
+  /* PROJECTS */
+  #projects { background: var(--bg); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .project-card {
+    border: 1px solid var(--border);
+    padding: 32px;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    backdrop-filter: blur(10px);
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,212,255,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--glow); }
+  .project-card:hover::after { opacity: 1; }
+  .project-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 3rem; color: rgba(0,212,255,0.08); position: absolute; top: 20px; right: 24px; line-height: 1; }
+  .project-tag { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent3); margin-bottom: 14px; }
+  .project-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--text); margin-bottom: 14px; }
+  .project-desc { font-size: 0.8rem; line-height: 1.8; color: var(--muted); margin-bottom: 20px; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tech span { font-size: 0.65rem; padding: 3px 10px; border: 1px solid var(--border); color: var(--muted); }
+  .project-metric { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+  .project-metric::before { content: '↑'; }
+
+  /* SERVICES */
+  #services { background: var(--bg2); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .service-card {
+    background: var(--bg2);
+    padding: 48px 36px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: rgba(0,212,255,0.03); }
+  .service-icon { font-size: 2rem; margin-bottom: 20px; }
+  .service-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--text); margin-bottom: 14px; }
+  .service-desc { font-size: 0.8rem; line-height: 1.8; color: var(--muted); }
+  .service-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .service-list li { font-size: 0.75rem; color: var(--muted); padding-left: 14px; position: relative; }
+  .service-list li::before { content: '—'; position: absolute; left: 0; color: var(--accent2); }
+
+  /* CERTIFICATIONS */
+  #certifications { background: var(--bg); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .cert-card {
+    border: 1px solid var(--border);
+    padding: 20px 22px;
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.3s;
+  }
+  .cert-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .cert-icon { color: var(--accent); font-size: 1.3rem; flex-shrink: 0; }
+  .cert-name { font-size: 0.78rem; color: var(--text); line-height: 1.4; }
+  .cert-issuer { font-size: 0.65rem; color: var(--muted); margin-top: 3px; }
+
+  /* CONTACT */
+  #contact { background: var(--bg2); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 16px; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    text-decoration: none;
+    transition: all 0.3s;
+    color: var(--text);
+  }
+  .contact-item:hover { border-color: var(--accent); transform: translateX(6px); }
+  .contact-item-icon { font-size: 1rem; color: var(--accent); width: 20px; text-align: center; }
+  .contact-item-text { flex: 1; }
+  .contact-item-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .contact-item-value { font-size: 0.82rem; color: var(--text); }
+  .contact-item:hover .contact-item-value { color: var(--accent); }
+  .contact-item-arrow { color: var(--muted); font-size: 0.8rem; transition: color 0.3s; }
+  .contact-item:hover .contact-item-arrow { color: var(--accent); }
+  .contact-msg { font-size: 0.88rem; line-height: 1.9; color: var(--muted); margin-bottom: 30px; }
+  .contact-msg strong { color: var(--text); }
+  .open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,255,179,0.08);
+    border: 1px solid rgba(0,255,179,0.3);
+    padding: 10px 20px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--accent3);
+    margin-bottom: 30px;
+  }
+  .open-badge::before { content: ''; width: 8px; height: 8px; background: var(--accent3); border-radius: 50%; animation: blink 2s infinite; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg);
+    position: relative;
+    z-index: 1;
+  }
+  .footer-copy { font-size: 0.7rem; color: var(--muted); }
+  .footer-copy strong { color: var(--accent); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 0.7rem; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* FADE IN ANIMATION */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    #home { padding: 100px 24px 80px; }
+    .hero-stats { display: none; }
+    .section-inner { padding: 70px 24px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+    footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">BSK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="orb1 hero-orb"></div>
+  <div class="orb2 hero-orb"></div>
+  <div class="hero-content fade-in">
+    <div class="hero-tag">Available for Opportunities</div>
+    <h1 class="hero-name">
+      <span class="line1">Budhil Sai</span>
+      <span class="line2">Kosireddi</span>
+    </h1>
+    <p class="hero-title">AI/ML Engineer · Data Scientist · Cloud Architect</p>
+    <p class="hero-bio">
+      A results-driven AI/ML Engineer and Data Scientist with a passion for building intelligent systems that solve real-world problems. From LLM-powered applications to cloud-scale data pipelines, I bridge the gap between raw data and meaningful impact.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats fade-in">
+    <div class="stat">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Years Exp.</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">95%</div>
+      <div class="stat-label">Model Accuracy</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Building Intelligence,<br>One Model at a Time</h2>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>
+          I'm <strong>Budhil Sai Kosireddi</strong>, an AI/ML Engineer and Data Scientist currently pursuing my Master's in Computer and Information Science at the <strong>University of Texas at Arlington</strong>. With a strong foundation in both research and industry, I specialize in designing intelligent systems that are as scalable as they are impactful.
+        </p>
+        <p>
+          My journey spans from building <strong>LLM-powered resume screeners</strong> and fine-tuned BERT classifiers, to orchestrating cloud-native data pipelines on Azure. I thrive at the intersection of data engineering, machine learning, and product thinking.
+        </p>
+        <div class="about-highlight">
+          "I don't just build models — I build systems that learn, adapt, and deliver measurable results."
+        </div>
+        <p>
+          When I'm not training models or designing pipelines, I'm exploring the latest in generative AI, contributing to research on multi-agent traffic optimization, and expanding my cloud engineering expertise.
+        </p>
+      </div>
+      <div class="edu-cards fade-in">
+        <div class="edu-card">
+          <div class="edu-degree">M.S. Computer & Information Science</div>
+          <div class="edu-school">University of Texas at Arlington</div>
+          <div class="edu-meta">
+            <span>Aug 2024 – May 2026</span>
+            <span>GPA: 3.2</span>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">B.Tech. Computer Science & Business Systems</div>
+          <div class="edu-school">SASTRA University, India</div>
+          <div class="edu-meta">
+            <span>Aug 2020 – May 2024</span>
+            <span>GPA: 3.0</span>
+          </div>
+        </div>
+        <div style="border: 1px solid var(--border); padding: 24px; background: var(--card);">
+          <div style="font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px;">Core Focus Areas</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="skill-tag">Machine Learning</span>
+            <span class="skill-tag">LLM Applications</span>
+            <span class="skill-tag">Cloud Engineering</span>
+            <span class="skill-tag">Data Science</span>
+            <span class="skill-tag">NLP</span>
+            <span class="skill-tag">Computer Vision</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Work Experience</div>
+    <h2 class="section-title">Where I've Made<br>an Impact</h2>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Aug 2025 – Dec 2025</div>
+        <div class="timeline-role">Research Assistant</div>
+        <div class="timeline-company">University of Texas at Arlington</div>
+        <ul class="timeline-bullets">
+          <li>Directed a Cloud-Based Multi-Agent Traffic Optimization project with large-scale simulation datasets.</li>
+          <li>Built scalable PySpark + Databricks pipelines for data acquisition, cleaning, and storage in Azure Data Lake.</li>
+          <li>Optimized Spark SQL transformations, reducing data preparation time and improving model development cycles.</li>
+          <li>Orchestrated training workflows using Azure serverless functions, automating multi-step ML pipelines.</li>
+        </ul>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">May 2025 – Jul 2025</div>
+        <div class="timeline-role">AI Engineer</div>
+        <div class="timeline-company">Havya Analytics and Solutions</div>
+        <ul class="timeline-bullets">
+          <li>Developed and fine-tuned ML models using TensorFlow and PyTorch, improving model accuracy by 82%.</li>
+          <li>Built and deployed ML models via REST APIs using FastAPI on Azure cloud platforms.</li>
+          <li>Implemented NLP and computer vision pipelines with hyperparameter tuning and feature engineering.</li>
+          <li>Tracked experiments using MLflow/Weights & Biases, reducing model iteration time by 20%.</li>
+        </ul>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Jun 2022 – May 2024</div>
+        <div class="timeline-role">Data Scientist</div>
+        <div class="timeline-company">Nacre Software Services Pvt Ltd</div>
+        <ul class="timeline-bullets">
+          <li>Designed Power BI dashboards to monitor operational KPIs in real-time, improving strategic visibility.</li>
+          <li>Analyzed customer data to uncover trends, delivering insights that improved client retention strategies.</li>
+          <li>Automated repetitive reporting tasks with advanced Excel functions, reducing reporting time by 30%.</li>
+          <li>Presented dashboard functionalities to stakeholders, translating complex data into actionable insights.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Skills & Expertise</div>
+    <h2 class="section-title">The Tools of<br>My Trade</h2>
+    <div class="skills-grid">
+      <div class="skill-group fade-in">
+        <div class="skill-group-title"><span></span>Languages & Frameworks</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">Streamlit</span>
+          <span class="skill-tag">PySpark</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <div class="skill-group-title"><span></span>AI & ML</div>
+        <div class="skill-tags">
+          <span class="skill-tag">BERT / Transformers</span>
+          <span class="skill-tag">OpenAI GPT API</span>
+          <span class="skill-tag">FAISS</span>
+          <span class="skill-tag">TF-IDF</span>
+          <span class="skill-tag">Vector Embeddings</span>
+          <span class="skill-tag">NLP</span>
+          <span class="skill-tag">Computer Vision</span>
+          <span class="skill-tag">Predictive Modeling</span>
+          <span class="skill-tag">Hyperparameter Tuning</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <div class="skill-group-title"><span></span>Cloud & Data Engineering</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Azure Data Lake</span>
+          <span class="skill-tag">Azure Data Factory</span>
+          <span class="skill-tag">Azure DevOps</span>
+          <span class="skill-tag">Azure Serverless</span>
+          <span class="skill-tag">Databricks</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">MLflow</span>
+          <span class="skill-tag">Weights & Biases</span>
+          <span class="skill-tag">ETL/ELT Design</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <div class="skill-group-title"><span></span>Analytics & Visualization</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI (DAX)</span>
+          <span class="skill-tag">MS Excel</span>
+          <span class="skill-tag">Time-Series Analysis</span>
+          <span class="skill-tag">Regression Modeling</span>
+          <span class="skill-tag">Anomaly Detection</span>
+          <span class="skill-tag">Statistical Analysis</span>
+          <span class="skill-tag">EDA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Featured Projects</div>
+    <h2 class="section-title">Things I've<br>Built</h2>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="project-num">01</div>
+        <div class="project-tag">LLM · NLP · Automation</div>
+        <div class="project-title">Match-Minds</div>
+        <div class="project-desc">
+          An AI-powered Resume Screener that automatically ranks resumes against job descriptions using LangChain, OpenAI GPT, and FAISS vector embeddings. Features a clean Streamlit UI for real-time HR workflows.
+        </div>
+        <div class="project-tech">
+          <span>Python</span><span>LangChain</span><span>OpenAI GPT</span><span>FAISS</span><span>Streamlit</span>
+        </div>
+        <div class="project-metric">78% matching accuracy · 40% reduction in screening time</div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-num">02</div>
+        <div class="project-tag">Deep Learning · NLP · BERT</div>
+        <div class="project-title">CineAnalytics</div>
+        <div class="project-desc">
+          Sentiment Analysis of Movie Reviews using a fine-tuned BERT model on 50K IMDB reviews. Deployed as a Flask REST API with an interactive frontend for real-time binary sentiment classification.
+        </div>
+        <div class="project-tech">
+          <span>BERT</span><span>TF-IDF</span><span>PyTorch</span><span>Flask</span><span>REST API</span>
+        </div>
+        <div class="project-metric">94% accuracy (up from 86% TF-IDF baseline)</div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-num">03</div>
+        <div class="project-tag">Healthcare · Analytics · Forecasting</div>
+        <div class="project-title">MediInsight</div>
+        <div class="project-desc">
+          Healthcare Data Analysis platform with predictive models for inventory planning. Used regression, time-series analysis, and Python/Excel dashboards to deliver actionable supply chain insights.
+        </div>
+        <div class="project-tech">
+          <span>Python</span><span>Scikit-learn</span><span>Time-Series</span><span>Excel</span><span>Regression</span>
+        </div>
+        <div class="project-metric">95% accuracy in sales forecasting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">Services</div>
+    <h2 class="section-title">What I Can<br>Do for You</h2>
+    <div class="services-grid fade-in">
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <div class="service-title">AI / ML Engineering</div>
+        <div class="service-desc">End-to-end machine learning solutions from data ingestion to model deployment. Specializing in LLM-based applications, fine-tuning, and production-grade ML systems.</div>
+        <ul class="service-list">
+          <li>Custom ML model development & fine-tuning</li>
+          <li>LLM-powered application development</li>
+          <li>NLP & Computer Vision pipelines</li>
+          <li>REST API deployment via FastAPI/Flask</li>
+          <li>MLflow / W&B experiment tracking</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <div class="service-title">Data Analysis</div>
+        <div class="service-desc">Transforming raw data into strategic insights. From exploratory analysis to predictive modeling, I help organizations make smarter, data-driven decisions.</div>
+        <ul class="service-list">
+          <li>Exploratory data analysis (EDA)</li>
+          <li>Statistical & regression modeling</li>
+          <li>Time-series forecasting</li>
+          <li>Anomaly detection & feature engineering</li>
+          <li>Customer behavior & retention analytics</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+        <div class="service-title">Data Visualization</div>
+        <div class="service-desc">Making data speak clearly through compelling, interactive dashboards and reports. Turning complex datasets into clear stories for technical and business audiences.</div>
+        <ul class="service-list">
+          <li>Power BI dashboard development (DAX)</li>
+          <li>KPI monitoring & real-time reporting</li>
+          <li>Executive-level data presentations</li>
+          <li>Excel automation & advanced analytics</li>
+          <li>Custom Python-based visualizations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-label">Certifications</div>
+    <h2 class="section-title">Verified<br>Expertise</h2>
+    <div class="cert-grid fade-in">
+      <div class="cert-card">
+        <div class="cert-icon">☁️</div>
+        <div>
+          <div class="cert-name">Azure Data Fundamentals</div>
+          <div class="cert-issuer">Microsoft · DP-900</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">☁️</div>
+        <div>
+          <div class="cert-name">Azure Data Engineer Associate</div>
+          <div class="cert-issuer">Microsoft · DP-203</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📊</div>
+        <div>
+          <div class="cert-name">Power BI Data Analyst Associate</div>
+          <div class="cert-issuer">Microsoft · PL-300</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📑</div>
+        <div>
+          <div class="cert-name">Preparing Data for Analysis with Excel</div>
+          <div class="cert-issuer">Microsoft</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📈</div>
+        <div>
+          <div class="cert-name">Harnessing the Power of Data with Power BI</div>
+          <div class="cert-issuer">Microsoft</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's Build<br>Something Great</h2>
+    <div class="contact-grid">
+      <div class="fade-in">
+        <div class="open-badge">Open to Full-time & Freelance Roles</div>
+        <p class="contact-msg">
+          Whether you're looking for an <strong>AI/ML Engineer</strong> to join your team, a <strong>Data Scientist</strong> to unlock insights from your data, or a collaborator for your next big project — I'd love to hear from you.
+        </p>
+        <p class="contact-msg">
+          I'm currently based in <strong>Texas, USA</strong> and open to remote, hybrid, or on-site opportunities.
+        </p>
+      </div>
+      <div class="contact-info fade-in">
+        <a href="mailto:budhilsai.kosireddi@gmail.com" class="contact-item">
+          <div class="contact-item-icon">✉</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">budhilsai.kosireddi@gmail.com</div>
+          </div>
+          <div class="contact-item-arrow">→</div>
+        </a>
+        <a href="tel:+16823130590" class="contact-item">
+          <div class="contact-item-icon">📱</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value">+1 (682) 313-0590</div>
+          </div>
+          <div class="contact-item-arrow">→</div>
+        </a>
+        <a href="https://www.linkedin.com/in/budilsaikosireddi/" target="_blank" class="contact-item">
+          <div class="contact-item-icon">💼</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-value">linkedin.com/in/budilsaikosireddi</div>
+          </div>
+          <div class="contact-item-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 <strong>Budhil Sai Kosireddi</strong>. Crafted with precision.</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // CUSTOM CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx - 6 + 'px'; cursor.style.top = my - 6 + 'px'; });
+  function animRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx - 18 + 'px'; ring.style.top = ry - 18 + 'px'; requestAnimationFrame(animRing); }
+  animRing();
+  document.querySelectorAll('a, button').forEach(el => { el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; ring.style.transform = 'scale(1.5)'; }); el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; }); });
+
+  // FADE IN ON SCROLL
+  const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } }); }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // TRIGGER HERO IMMEDIATELY
+  setTimeout(() => { document.querySelectorAll('.fade-in').forEach(el => { const rect = el.getBoundingClientRect(); if (rect.top < window.innerHeight) el.classList.add('visible'); }); }, 100);
+</script>
+</body>
+</html>
